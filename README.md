@@ -1,92 +1,102 @@
-🔐 Secure Notepad Web Application
-Presented by: Aryan Sharma Fonder by tinyMillion 
-Authentication Powered by: IBM Cloud App ID
 
-📌 Project Overview
-The Secure Notepad Web Application is a full-stack web app that enables users to write, edit, save, and delete personal notes securely. The core feature of this project is robust user authentication and authorization, implemented using IBM Cloud App ID to protect sensitive data and ensure that only authenticated users can access or manipulate their notes.
+# Secure Notepad
 
-🎯 Objectives
-Build a functional and intuitive notepad web app.
+A full-stack web application for creating and managing personal notes, with authentication handled through **IBM Cloud App ID**.
 
-Secure user authentication using IBM Cloud App ID.
+The project demonstrates a server-rendered EJS interface, an Express.js backend, MongoDB persistence, and an OAuth 2.0 / OpenID Connect authentication flow.
 
-Use token-based session management with JWT.
+## Demo
 
-Ensure smooth user experience and responsive UI.
+[Watch the project demo](https://drive.google.com/file/d/1c6ENqH690exwF8dOUzNRsrlV1kZTf6wn/view?usp=drive_link)
 
-🛠️ Tools & Technologies
-Frontend: EJS (HTML + CSS + JavaScript)
+## Features
 
-Demo link:https://drive.google.com/file/d/1c6ENqH690exwF8dOUzNRsrlV1kZTf6wn/view?usp=drive_link
+- Sign-in flow integrated with IBM Cloud App ID.
+- Authenticated access to note-management functionality.
+- Create, read, update, and delete personal notes.
+- Protected backend routes for note operations.
+- MongoDB-backed note persistence.
+- Server-rendered pages using EJS.
+- Sign-out flow to end the user's authenticated session.
 
-Backend: Node.js, Express.js
+Authentication options such as social sign-in or multi-factor authentication depend on the IBM Cloud App ID instance configuration; they are not assumed to be enabled by this repository alone.
 
-Database: MongoDB
+## Technology Stack
 
-Authentication & Security:
+| Layer | Technologies |
+| --- | --- |
+| Frontend | EJS, HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Identity | IBM Cloud App ID |
+| Authentication standards | OAuth 2.0, OpenID Connect, JWT |
+| Tools | Git, GitHub, Visual Studio Code |
 
-IBM Cloud App ID
+## Authentication Flow
 
-OAuth2, OpenID Connect, JWT
+1. A user opens the application and selects the sign-in option.
+2. The application redirects the user to the IBM Cloud App ID authentication flow.
+3. After successful authentication, the application receives the identity/token response used by its authentication integration.
+4. Authenticated requests can access the protected note-management routes.
+5. The user can create, view, edit, and delete their notes.
+6. Signing out ends the authenticated session.
 
-Built-in support for social login (Google, Facebook, GitHub)
+## Run Locally
 
-Multi-Factor Authentication (MFA)
+### Prerequisites
 
-Development Tools: GitHub, Visual Studio Code
+- Node.js and npm
+- A running MongoDB instance
+- IBM Cloud App ID credentials/configuration for the authentication flow
 
-✅ Features
-User registration and login using IBM Cloud App ID
+### Setup
 
-JWT-based session handling for secure access
+1. Clone this repository:
 
-CRUD functionality for notes
+   ```bash
+   git clone https://github.com/aryansharma-dev/IBM-Secure-NotePad-Web-Application..git
+   cd IBM-Secure-NotePad-Web-Application.
+   ```
 
-Protected backend routes
+2. Install dependencies:
 
-Responsive and user-friendly UI
+   ```bash
+   npm install
+   ```
 
-Social login options
+3. Make sure MongoDB is running. The original project setup uses:
 
-Secure password-free authentication
+   ```text
+   mongodb://127.0.0.1:27017/todolist
+   ```
 
-Real-time note updates using React state management (if React is used for frontend enhancement)
+   If your local configuration differs, update the database connection setting in the application accordingly.
 
-🔁 Workflow
-User opens the app and clicks Login
+4. Configure the IBM Cloud App ID values required by the project before testing sign-in.
 
-Redirected to IBM App ID login screen
+5. Start the application:
 
-User authenticates via email or social login
+   ```bash
+   npm start
+   ```
 
-Upon success, receives JWT token
+6. Open [http://localhost:5000](http://localhost:5000).
 
-Token is used to access protected APIs
+The app serves its EJS views from the `views` directory.
 
-User performs note operations
+## Project Context
 
-Logging out clears the token/session
+This repository contains the EJS-based version of Secure Notepad. A separate repository in this GitHub account contains another Secure Notepad project variant; the two should be treated as distinct implementations unless their code is intentionally consolidated.
 
-🌟 Future Enhancements
-Real-time collaborative editing (like Google Docs)
+## Future Improvements
 
-Auto-save and version control
+- Add automated tests for authentication and note CRUD flows.
+- Improve validation and error handling.
+- Add note search and filtering.
+- Consider autosave and note version history.
+- Document deployment and environment configuration.
 
-Smart suggestions (e.g., spell check, grammar)
+---
 
-Enhanced security (MFA, role-based access, OAuth scopes)
-
-Cloud deployment (Render, Vercel)
-
-CI/CD pipeline integration
-
-🚀 Running the project locally
-
-1. Ensure you have a local MongoDB instance available at `mongodb://127.0.0.1:27017/todolist`.
-2. Install the project dependencies:
-   - `npm install`
-3. Start the development server:
-   - `npm start`
-
-The application will be available at `http://localhost:5000` and will render the EJS views defined in the `views` directory.w
-
+**Author:** Aryan Sharma  
+**GitHub:** [aryansharma-dev](https://github.com/aryansharma-dev)
